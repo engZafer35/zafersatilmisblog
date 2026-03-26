@@ -37,9 +37,40 @@ body {
 
 .top-nav {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 1rem;
+}
+
+.nav-brand {
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.16em;
+  color: #f2f6fb;
+  margin-right: 1rem;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+.nav-brand-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-right: auto; /* linkleri sağa iter */
+}
+
+.nav-logo {
+  position: absolute;
+  left: -250px; /* yazıyı kaydırmadan sola yerleştir */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 75px;
+  border-radius: 8px;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .top-nav a {
@@ -287,6 +318,27 @@ h2 {
 .doc-html h5,
 .doc-html h6 {
   color: #f2f6fb;
+}
+
+.doc-html pre {
+  background: #070b10;
+  border: 1px solid #263042;
+  border-radius: 12px;
+  padding: 0.9rem;
+  overflow: auto;
+}
+
+.doc-html code {
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.25);
+  border-radius: 8px;
+  padding: 0.1rem 0.35rem;
+}
+
+.doc-html pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
 .doc-html a {

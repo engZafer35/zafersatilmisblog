@@ -10,6 +10,10 @@
     <header class="site-header">
       <div class="container">
         <nav class="top-nav">
+          <span class="nav-brand-wrap">
+            <img class="nav-logo" src="./assets/nav-logo.png" alt="" />
+            <span class="nav-brand">ZAFER SATILMIŞ</span>
+          </span>
           <a href="./index.html">Home</a>
           <a href="./embedded-sw.html">Embedded SW</a>
           <a href="./linux.html">Linux</a>
@@ -76,7 +80,7 @@
       if (form) {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
-          const to = "xzaferx@gmail.com";
+          const to = "eng.zafer.s@gmail.com"; 
           const message = (form.elements.message.value || "").trim();
           const subject = "Web sitesi üzerinden mesaj";
 

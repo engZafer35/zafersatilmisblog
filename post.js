@@ -1,5 +1,8 @@
 const detailRoot = document.querySelector("#post-detail");
 const allPosts = [...(posts || []), ...(documentPosts || [])];
+const hiddenAutoTexts = new Set([
+  "Bu içerik arşivden otomatik eklendi. Dokümanın tamamına detay sayfasından ulaşabilirsin."
+]);
 
 function getPostFromQuery() {
   const params = new URLSearchParams(window.location.search);
@@ -103,16 +106,25 @@ function renderDetail() {
     return;
   }
 
-  const paragraphs = post.content
+  const hiddenAutoParagraphs = new Set([
+    "Bu içerik, mevcut teknik arşivinden otomatik olarak blog yapısına eklendi.",
+    "Aynı içeriğin birden fazla formatı varsa (PDF/DOCX) tek başlık altında birleştirildi.",
+    "Detay sayfasından uygun formatı seçip dokümanı açabilirsin."
+  ]);
+  const cleanedExcerpt = hiddenAutoTexts.has((post.excerpt || "").trim())
+    ? ""
+    : post.excerpt;
+
+  const paragraphs = (post.content || [])
+    .filter((paragraph) => !hiddenAutoParagraphs.has((paragraph || "").trim()))
     .map((paragraph) => `<p>${paragraph}</p>`)
     .join("");
   const links = normalizeDocumentLinks(post.documentLinks, post.sourceFile);
 
   detailRoot.innerHTML = `
     <img src="${post.image}" alt="${post.title}" class="detail-image" />
-    <p class="chip">${post.sourceFile}</p>
     <h1>${post.title}</h1>
-    <p class="lead">${post.excerpt}</p>
+    <p class="lead">${cleanedExcerpt}</p>
     ${links.length ? `<section id="doc-inline" class="doc-inline" aria-label="Doküman içeriği"></section>` : ""}
     ${paragraphs}
   `;

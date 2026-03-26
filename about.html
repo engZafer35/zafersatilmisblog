@@ -10,6 +10,10 @@
     <header class="site-header">
       <div class="container">
         <nav class="top-nav">
+          <span class="nav-brand-wrap">
+            <img class="nav-logo" src="./assets/nav-logo.png" alt="" />
+            <span class="nav-brand">ZAFER SATILMIŞ</span>
+          </span>
           <a href="./index.html">Home</a>
           <a href="./embedded-sw.html">Embedded SW</a>
           <a href="./linux.html">Linux</a>
@@ -46,23 +50,18 @@
             </svg>
           </a>
         </nav>
-        <p class="eyebrow">Profile</p>
-        <h1>About Me</h1>
       </div>
     </header>
 
     <main class="container">
       <article class="post-detail">
-        <p class="lead">
-          Senior Embedded Software Engineer olarak gomulu sistemler, Linux tabanli gelistirme
-          ve C/C++ odakli yazilim mimarileri uzerinde calisiyorum.
-        </p>
-        <p>
-          Bu blogda teknik notlarimi, proje deneyimlerimi ve adim adim aciklamali icerikleri
-          paylasiyorum. Amacim, kendi bilgi birikimimi duzenli tutarken benzer alanda calisan
-          muhendislerle de faydali bir kaynak olusturmak.
-        </p>
+        <div id="about-content" class="doc-html">
+          <p class="lead">İçerik yükleniyor…</p>
+        </div>
       </article>
     </main>
+
+    <script src="./vendor/marked/marked.min.js"></script>
+    <script src="./about.js"></script>
   </body>
 </html>

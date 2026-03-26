@@ -1,6 +1,14 @@
 const postGrid = document.querySelector("#post-grid");
 const allPosts = [...(posts || []), ...(documentPosts || [])];
 const pageCategory = document.body.dataset.category || "all";
+const hiddenAutoTexts = new Set([
+  "Bu içerik arşivden otomatik eklendi. Dokümanın tamamına detay sayfasından ulaşabilirsin."
+]);
+
+function cleanText(text) {
+  const value = (text || "").trim();
+  return hiddenAutoTexts.has(value) ? "" : value;
+}
 
 function detectCategory(post) {
   const text = `${post.sourceFile || ""} ${post.title || ""}`.toLowerCase();
@@ -25,9 +33,8 @@ function createCard(post) {
     <a class="card-overlay" href="${href}" aria-label="${post.title} yazısını aç"></a>
     <img src="${post.image}" alt="${post.title}" class="post-image" loading="lazy" />
     <div class="post-card-body">
-      <p class="chip">${post.sourceFile}</p>
       <h2>${post.title}</h2>
-      <p class="excerpt">${post.excerpt}</p>
+      <p class="excerpt">${cleanText(post.excerpt)}</p>
       <p class="preview">${post.preview}</p>
       <a class="read-more" href="${href}">Okumaya devam et</a>
     </div>
