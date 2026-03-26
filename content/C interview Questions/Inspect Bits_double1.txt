@@ -1,0 +1,48 @@
+/*
+ ============================================================================
+ Name        : ZDraftC.c
+ Author      : Zafer
+ Version     :
+ Copyright   : Your copyright notice
+ Description : Hello World in C, Ansi-style
+ ============================================================================
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int inspect_bits(unsigned int number)
+{
+    int cur, prev = 0;
+
+    while (number > 0)
+    {
+        cur = number & (-number);
+        if (prev * 2 == cur)
+        {
+            return 1;
+        }
+        number -= cur;
+        prev = cur;
+    }
+    return 0;
+}
+
+#ifndef RunTests
+int main ()
+{
+    printf("%d", inspect_bits(7));
+}
+#endif

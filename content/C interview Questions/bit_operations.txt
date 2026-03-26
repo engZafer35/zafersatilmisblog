@@ -1,0 +1,3 @@
+#define SET_BIT(num, bit)   (num |= (1<<bit))
+#define CLR_BIT(num, bit)   (num &= (~(1<<bit)))
+#define CHECK_BIT(num, bit) (!!(num & (1 << bit)))

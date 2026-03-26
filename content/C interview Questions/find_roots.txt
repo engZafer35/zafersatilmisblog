@@ -1,0 +1,28 @@
+void find_roots(double a, double b, double c, double *root1, double *root2)
+{
+    double sq;
+    double div;
+    double rb;
+
+    sq = sqrt( ( (b*b) - (4*a*c)) );
+    div = 2*a;
+    rb = (b * -1);
+
+    *root1 = rb;
+    *root2 = rb;
+
+    *root1 = *root1 + sq;
+    *root1 = *root1/div;
+
+    *root2 = *root2 - sq;
+    *root2 = *root2/div;
+}
+
+#ifndef RunTests
+int main()
+{
+    double root1, root2;
+    find_roots(2, 10, 8, &root1, &root2);
+    printf("Roots: %f, %f", root1, root2);
+}
+#endif

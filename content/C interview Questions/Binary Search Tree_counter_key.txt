@@ -1,0 +1,67 @@
+/*
+ ============================================================================
+ Name        : ZDraftC.c
+ Author      : Zafer
+ Version     :
+ Copyright   : Your copyright notice
+ Description : Hello World in C, Ansi-style
+ ============================================================================
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+typedef struct Node {
+    int value;
+    struct Node *left;
+    struct Node *right;
+} Node;
+
+const struct Node* search(const struct Node* root, int key, int *counter)
+{
+    // Base Cases: root is null or key is present at root
+
+    if (root == NULL)
+    return root;
+
+    if (root->value == key)
+    {
+        ++(*counter);
+    }
+
+    // Key is greater than root's key
+    if (root->value < key)
+    return search(root->right, key, counter);
+
+    // Key is smaller than root's key
+    return search(root->left, key, counter);
+}
+
+int contains(const Node *root, int value)
+{
+    int counter = 0;
+    search(root, value, &counter);
+
+    return counter;
+}
+
+#ifndef RunTests
+int main()
+{
+    Node n1 = {.value=1, .left=NULL, .right=NULL};
+    Node n3 = {.value=3, .left=NULL, .right=NULL};
+    Node n2 = {.value=2, .left=&n1, .right=&n3};
+
+    printf("%d", contains(&n2, 3));
+}
+#endif
+

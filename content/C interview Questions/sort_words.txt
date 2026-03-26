@@ -1,0 +1,51 @@
+/*
+ ============================================================================
+ Name        : ZDraftC.c
+ Author      : Zafer
+ Version     :
+ Copyright   : Your copyright notice
+ Description : Hello World in C, Ansi-style
+ ============================================================================
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
+void sort_words(char *words[], int count)
+{
+    int i, j;
+    char *adr;
+
+    for(i = 0; i < count; ++i)
+    {
+        for (j = i+1; j < count; ++j)
+        if (words[i][0] < words[j][0])
+        {
+            adr = words[i];
+            words[i] = words[j];
+            words[j] = adr;
+        }
+    }
+}
+
+#ifndef RunTests
+int main()
+{
+    char *words[] = { "cherry", "orange", "apple", "zz", "pp", "hh" };
+
+    sort_words(words, 6);
+
+    for (int i = 0; i < 6; i++)
+    {
+        printf("%s ", words[i]);
+    }
+}
+#endif
+

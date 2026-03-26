@@ -1,0 +1,38 @@
+void func(int number, int* numberArray)
+{
+    /* count number of digits */
+    int c = 0; /* digit position */
+    int n = number;
+
+    while (n != 0)
+    {
+        n /= 10;
+        c++;
+    }
+
+    c = 0;
+    n = number;
+
+    /* extract each digit */
+    while (n != 0)
+    {
+        numberArray[c] = n % 10;  //get number
+        numberArray[c] = 0x30 + n % 10; //get string
+        n /= 10;
+        c++;
+    }
+}
+
+int main ()
+{
+    int i;
+    int x = 65;
+    int arr[10];
+
+    func(x, arr);
+
+    for (i = 0; i < 2; ++i)
+    {
+        printf("%c ", arr[i]);
+    }
+}

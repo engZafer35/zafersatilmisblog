@@ -1,0 +1,804 @@
+Write a program to swap two numbers without using the third variable.
+
+#include<stdio.h>      
+#include<conio.h>      
+main()      
+{      
+     int a=10, b=20;    
+     clrscr();       
+     printf("Before swapping a=%d b=%d",a,b);        
+     a=a+b;       
+     b=a-b;    
+     a=a-b;      
+     printf("nAfter swapping a=%d b=%d",a,b);      
+     getch();      
+}
+
+//Ýkinci Yol
+
+#include <stdio.h>
+void SwapTwoNumber(int *a, int *b)
+{
+    if(*a == *b) // Check if the two addresses are same
+        return;
+    *a = *a ^ *b;
+    *b = *a ^ *b;
+    *a = *a ^ *b;
+}
+int main()
+{
+    int x = 10;
+    int y = 20;
+    SwapTwoNumber(&x, &y);
+    printf("x = %d and y = %d",x,y);
+    return 0;
+}
+
+________________________________________________________________________________________
+
+delete duplicate elements from an array
+
+#include <stdio.h>
+int main()
+{
+  int n, a[100], b[100], count = 0, c, d;
+
+  printf("Enter number of elements in array\n");
+  scanf("%d", &n);
+
+  printf("Enter %d integers\n", n);
+
+  for (c = 0; c < n; c++)
+    scanf("%d", &a[c]);
+
+  for (c = 0; c < n; c++)
+  {
+    for (d = 0; d < count; d++)
+    {
+      if(a[c] == b[d])
+        break;
+    }
+    if (d == count)
+    {
+      b[count] = a[c];
+      count++;
+    }
+  }
+
+  printf("Array obtained after removing duplicate elements:\n");
+
+  for (c = 0; c < count; c++)
+    printf("%d\n", b[c]);
+
+  return 0;
+}
+________________________________________________________________________________________
+
+Bubble Sort - O(2n)
+
+
+// Optimized implementation of Bubble sort 
+#include <stdio.h> 
+
+void swap(int *xp, int *yp) 
+{ 
+	int temp = *xp; 
+	*xp = *yp; 
+	*yp = temp; 
+} 
+
+// An optimized version of Bubble Sort 
+void bubbleSort(int arr[], int n) 
+{ 
+int i, j; 
+bool swapped; 
+for (i = 0; i < n-1; i++) 
+{ 
+	swapped = false; 
+	for (j = 0; j < n-i-1; j++) 
+	{ 
+		if (arr[j] > arr[j+1]) 
+		{ 
+		swap(&arr[j], &arr[j+1]); 
+		swapped = true; 
+		} 
+	} 
+
+	// IF no two elements were swapped by inner loop, then break 
+	if (swapped == false) 
+		break; 
+} 
+} 
+
+/* Function to print an array */
+void printArray(int arr[], int size) 
+{ 
+	int i; 
+	for (i=0; i < size; i++) 
+		printf("%d ", arr[i]); 
+	printf("n"); 
+} 
+
+// Driver program to test above functions 
+int main() 
+{ 
+	int arr[] = {64, 34, 25, 12, 22, 11, 90}; 
+	int n = sizeof(arr)/sizeof(arr[0]); 
+	bubbleSort(arr, n); 
+	printf("Sorted array: \n"); 
+	printArray(arr, n); 
+	return 0; 
+} 
+
+________________________________________________________________________________________
+
+Bubble Sort - O(n^2)
+
+// C++ program for implementation of Bubble sort 
+#include <bits/stdc++.h> 
+using namespace std; 
+
+void swap(int *xp, int *yp) 
+{ 
+	int temp = *xp; 
+	*xp = *yp; 
+	*yp = temp; 
+} 
+
+// A function to implement bubble sort 
+void bubbleSort(int arr[], int n) 
+{ 
+	int i, j; 
+	for (i = 0; i < n-1; i++)	 
+	
+	// Last i elements are already in place 
+	for (j = 0; j < n-i-1; j++) 
+		if (arr[j] > arr[j+1]) 
+			swap(&arr[j], &arr[j+1]); 
+} 
+
+/* Function to print an array */
+void printArray(int arr[], int size) 
+{ 
+	int i; 
+	for (i = 0; i < size; i++) 
+		cout << arr[i] << " "; 
+	cout << endl; 
+} 
+
+// Driver code 
+int main() 
+{ 
+	int arr[] = {64, 34, 25, 12, 22, 11, 90}; 
+	int n = sizeof(arr)/sizeof(arr[0]); 
+	bubbleSort(arr, n); 
+	cout<<"Sorted array: \n"; 
+	printArray(arr, n); 
+	return 0; 
+} 
+
+// This code is contributed by rathbhupendra 
+
+________________________________________________________________________________________
+
+Sayýlar zýt iþaretli mi + ile - mi
+
+#include<stdbool.h>
+#include<stdio.h>
+bool CheckOppositeSign(int a, int b)
+{
+    bool bRetValue = 0;
+    bRetValue = ((a ^ b) < 0); // 1 if a and b have opposite signs
+    return bRetValue;
+}
+int main()
+{
+    int a = 0,b=0;
+    bool bRetValue;
+    //ENTER THE VALUE OF a & b
+    printf("Enter the Value of a = ");
+    scanf("%d",&a);
+    printf("\nEnter the Value of b = ");
+    scanf("%d",&b);
+    bRetValue = CheckOppositeSign(a, b); // check signs of a & b
+    if (true == bRetValue)
+    {
+        printf ("\nIntegers have the opposite sign\n\n");
+    }
+    else
+    {
+        printf ("\nInteger have the same sign\n\n");
+    }
+    return 0;
+}
+________________________________________________________________________________________
+
+2 nin kuvveti mi?
+
+
+#include <stdio.h>
+int main()
+{
+    int flag = 0;
+    int data = 0;
+    printf("Enter the number ");
+    scanf("%d",&data); //Get the number
+    flag = ((data != 0) && !(data & (data - 1))); // check the power of 2
+    if(flag == 1)
+    {
+        printf("Number is a power of 2 \n");
+    }
+    else
+    {
+        printf("Enter number is not power of 2 \n");
+    }
+    return 0;
+}
+
+//ikinci çözüm
+bool isPowerOfTwo (int x) 
+{ 
+    /* First x in the below expression is for the case when x is 0 */
+    return x && (!(x&(x-1))); 
+} 
+________________________________________________________________________________________
+
+bitwise iþlemler
+
+#define bitset(byte,nbit)   ((byte) |=  (1<<(nbit)))
+#define bitclear(byte,nbit) ((byte) &= ~(1<<(nbit)))
+#define bitflip(byte,nbit)  ((byte) ^=  (1<<(nbit)))
+#define bitcheck(byte,nbit) ((byte) &   (1<<(nbit)))
+
+________________________________________________________________________________________
+
+Bir sayýnýn bitlerini ters çevirme
+
+
+#define CHAR_BITS  8  // size of character
+#define INT_BITS  ( sizeof(int) * CHAR_BITS)
+//bit reversal function
+unsigned int ReverseTheBits(unsigned int num)
+{
+    unsigned int iLoop = 0;
+    unsigned int tmp = 0;         //  Assign num to the tmp
+    int iNumberLopp = INT_BITS;
+    for(; iLoop < iNumberLopp; ++iLoop)
+    {
+        if((num & (1 << iLoop))) // check set bits of num
+        {
+            tmp |= 1 << ((INT_BITS - 1) - iLoop); //putting the set bits of num in tmp
+        }
+    }
+    return tmp;
+}
+
+//ikinci yöntem
+
+//bit reversal function
+unsigned int ReverseTheBits(register unsigned int x)
+{
+    x = (((x & 0xaaaaaaaa) >> 1) | ((x & 0x55555555) << 1));
+    x = (((x & 0xcccccccc) >> 2) | ((x & 0x33333333) << 2));
+    x = (((x & 0xf0f0f0f0) >> 4) | ((x & 0x0f0f0f0f) << 4));
+    x = (((x & 0xff00ff00) >> 8) | ((x & 0x00ff00ff) << 8));
+    return((x >> 16) | (x << 16));
+}
+________________________________________________________________________________________
+Sayýnýn 1 olan bitlerini sayma
+
+#include <stdio.h>
+#define CHAR_BITS  8  // size of character
+#define INT_BITS  ( sizeof(int) * CHAR_BITS)
+int main()
+{
+    unsigned int CountSetBits = 0; //Total number of bit set.
+    unsigned int n = 0; //Variable that set bits you want to count
+    printf("Enter the Number ");
+    scanf("%d", &n);
+    while (n)
+    {
+        CountSetBits += n & 1;
+        n >>= 1;
+    }
+    printf("Number of 1 = %d", CountSetBits);
+}
+
+/////Ýkinici Yol
+
+#include <stdio.h>
+#define CHAR_BITS  8  // size of character
+#define INT_BITS  ( sizeof(int) * CHAR_BITS)
+int main()
+{
+    unsigned int n = 0; //Variable that set bits you want to count
+    unsigned int CountSetBits = 0; //Total number of bit set
+    printf("Enter the Number ");
+    scanf("%d", &n);
+    while(n)
+    {
+        n &= (n - 1); // clear the least significant bit set
+        CountSetBits++;
+    }
+    printf("Number of 1 = %d", CountSetBits);
+}
+________________________________________________________________________________________
+
+ 16 bit swap
+
+swapped = (num>>8) | (num<<8);
+
+Unsigned 32-bit swap
+
+swapped = ((num>>24)&0xff) | // move byte 3 to byte 0
+                    ((num<<8)&0xff0000) | // move byte 1 to byte 2
+                    ((num>>8)&0xff00) | // move byte 2 to byte 1
+                    ((num<<24)&0xff000000); // byte 0 to byte 3
+
+________________________________________________________________________________________
+
+
+Max ve Min 
+
+#define GET_BIG(x, y) (x > y ? x : y)
+
+
+#define max(a, b) (a ^ ((a ^ b) & -(a < b))) // max(a, b)
+#define min(a, b) (b ^ ((a ^ b) & -(a < b))) // min(a, b)
+
+________________________________________________________________________________________
+
+Diziyi tersine çevirme
+Input  : arr[] = {1, 2, 3}
+Output : arr[] = {3, 2, 1}
+
+
+// Iterative C program to reverse an array
+#include<stdio.h>
+
+/* Function to reverse arr[] from start to end*/
+void rvereseArray(int arr[], int start, int end)
+{
+	int temp;
+	while (start < end)
+	{
+		temp = arr[start]; 
+		arr[start] = arr[end];
+		arr[end] = temp;
+		start++;
+		end--;
+	} 
+}	 
+
+/* Utility that prints out an array on a line */
+void printArray(int arr[], int size)
+{
+int i;
+for (i=0; i < size; i++)
+	printf("%d ", arr[i]);
+
+printf("\n");
+} 
+
+/* Driver function to test above functions */
+int main() 
+{
+	int arr[] = {1, 2, 3, 4, 5, 6};
+	int n = sizeof(arr) / sizeof(arr[0]); 
+	printArray(arr, n);
+	rvereseArray(arr, 0, n-1);
+	printf("Reversed array is \n");
+	printArray(arr, n); 
+	return 0;
+}
+
+//////////////////// Ýkinci yol
+
+// Recursive C program to reverse an array
+#include <stdio.h>
+
+/* Function to reverse arr[] from start to end*/
+void rvereseArray(int arr[], int start, int end)
+{
+int temp;
+if (start >= end)
+	return;
+temp = arr[start]; 
+arr[start] = arr[end];
+arr[end] = temp;
+rvereseArray(arr, start+1, end-1); 
+}	 
+
+/* Utility that prints out an array on a line */
+void printArray(int arr[], int size)
+{
+int i;
+for (i=0; i < size; i++)
+	printf("%d ", arr[i]);
+
+printf("\n");
+} 
+
+/* Driver function to test above functions */
+int main() 
+{
+	int arr[] = {1, 2, 3, 4, 5, 6};
+	printArray(arr, 6);
+	rvereseArray(arr, 0, 5);
+	printf("Reversed array is \n");
+	printArray(arr, 6); 
+	return 0;
+}
+________________________________________________________________________________________
+
+Array içindeki en buyük deðeri bulma.Fonksiyon içindeki iþaret deðiþtirilerek küçük bulma.
+
+
+// C program to find maximum in arr[] of size n  
+#include <stdio.h> 
+  
+// C function to find maximum in arr[] of size n 
+int largest(int arr[], int n) 
+{ 
+    int i; 
+     
+    // Initialize maximum element 
+    int max = arr[0]; 
+  
+    // Traverse array elements from second and 
+    // compare every element with current max   
+    for (i = 1; i < n; i++) 
+        if (arr[i] > max) 
+            max = arr[i]; 
+  
+    return max; 
+} 
+  
+int main() 
+{ 
+    int arr[] = {10, 324, 45, 90, 9808}; 
+    int n = sizeof(arr)/sizeof(arr[0]); 
+    printf("Largest in given array is %d", largest(arr, n)); 
+    return 0; 
+} 
+________________________________________________________________________________________
+
+
+Array sort booble- küçükten büyüðe dizer. Fonksiyon için < yapýlarak büyükten küçüðe
+
+/*
+     * C program to accept N numbers and arrange them in an ascending order
+     */
+ 
+    #include <stdio.h>
+    void main()
+    {
+ 
+        int i, j, a, n, number[30];
+        printf("Enter the value of N \n");
+        scanf("%d", &n);
+ 
+        printf("Enter the numbers \n");
+        for (i = 0; i < n; ++i)
+            scanf("%d", &number[i]);
+ 
+        for (i = 0; i < n; ++i) 
+        {
+ 
+            for (j = i + 1; j < n; ++j)
+            {
+ 
+                if (number[i] > number[j]) 
+                {
+ 
+                    a =  number[i];
+                    number[i] = number[j];
+                    number[j] = a;
+ 
+                }
+ 
+            }
+ 
+        }
+ 
+        printf("The numbers arranged in ascending order are given below \n");
+        for (i = 0; i < n; ++i)
+            printf("%d\n", number[i]);
+ 
+    }
+________________________________________________________________________________________
+
+4 bit yer deðiþtirme 1 byte için, nible
+
+#include <stdio.h>
+//Macro to swap nibbles
+#define SWAP_NIBBLES(data) ((data & 0x0F)<<4 | (data & 0xF0)>>4)
+int main()
+{
+    unsigned char value = 0x23; //value in hex
+  
+    printf("0x%x", SWAP_NIBBLES(value)); //print after swapping
+  
+    return 0;
+}
+________________________________________________________________________________________
+
+Get bits, bitin 1 olup olmadýðýný gösterir
+
+#include <stdio.h>
+//Macro to Get bit from the given position
+#define GET_BITS(data, pos) ((data & ( 1 << pos)) >> pos)
+int main()
+{
+    unsigned char value = 16; //value in hex 00010000
+    unsigned char position = 1;
+    printf("%d\n", GET_BITS(value,position)); //print gets value from the 1th position
+    position = 4;
+    printf("%d\n", GET_BITS(value,position)); //print gets value from 3rd position
+    return 0;
+}
+________________________________________________________________________________________
+
+
+//swap macro 32 bit için
+
+#include <stdio.h>
+#include <inttypes.h>
+#define SWAP_BYTES(u32Value) ((u32Value & 0x000000FF) << 24)\
+|((u32Value & 0x0000FF00) << 8) \
+|((u32Value & 0x00FF0000) >> 8) \
+|((u32Value & 0xFF000000) >> 24)
+int main()
+{
+    uint32_t u32CheckData  = 0x11223344;
+    uint32_t u32Result = 0;
+    u32Result = SWAP_BYTES(u32CheckData);  //swap the data
+    printf("0x%x\n",u32Result);
+    return 0;
+}
+
+________________________________________________________________________________________
+
+sayýnýn bitlerini tersler. 1->0, 0->1 olur
+
+#include <stdio.h>
+int main()
+{
+    int data = 2;
+    data = ((data & 0xAAAAAAAA)>>1 | (data & 0x55555555)<<1);
+    printf("%d",data);
+    return 0;
+}
+________________________________________________________________________________________
+
+// endian çevirme
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <inttypes.h>
+//Function to change the endianess
+uint32_t ChangeEndianness(uint32_t u32Value)
+{
+    uint32_t u32Result = 0;
+    u32Result |= (u32Value & 0x000000FF) << 24;
+    u32Result |= (u32Value & 0x0000FF00) << 8;
+    u32Result |= (u32Value & 0x00FF0000) >> 8;
+    u32Result |= (u32Value & 0xFF000000) >> 24;
+    return u32Result;
+}
+int main()
+{
+    uint32_t u32CheckData  = 0x11223344;
+    uint32_t u32ResultData =0;
+    u32ResultData = ChangeEndianness(u32CheckData);  //swap the data
+    printf("0x%x\n",u32ResultData);
+    u32CheckData = u32ResultData;
+    u32ResultData = ChangeEndianness(u32CheckData);//again swap the data
+    printf("0x%x\n",u32ResultData);
+    return 0;
+}
+________________________________________________________________________________________
+
+// iki sayýnýn ters bit sayýsýný verir. birinde bir iken diðerinde 0 olan bit sayýsý
+
+
+#include <stdio.h>
+//function to calculate flipped bits
+int CountFlippedBits(int A, int B)
+{
+    int XorResult = 0;
+    int count = 0;
+    //Doing Ex-or
+    XorResult = (A ^ B);
+    //Count set bits
+    while (XorResult)
+    {
+        count += XorResult & 1;
+        XorResult >>= 1;
+    }
+    return count;
+}
+int main()
+{
+    int A = 1;
+    int B = 7;
+    int ret = 0;
+    //Function return count of flipped bits
+    ret = CountFlippedBits(A,B);
+    printf("Flipped Bits = %d\n",ret);
+    return 0;
+}
+
+________________________________________________________________________________________
+
+// sayýnýn bitlerinden 1 olaný sayar
+
+// C program to Count set
+// bits in an integer
+#include <stdio.h>
+ 
+/* Function to get no of set bits in binary
+   representation of positive integer n */
+unsigned int countSetBits(unsigned int n)
+{
+    unsigned int count = 0;
+    while (n) {
+        count += n & 1;
+        n >>= 1;
+    }
+    return count;
+}
+ 
+/* Program to test function countSetBits */
+int main()
+{
+    int i = 9;
+    printf("%d", countSetBits(i));
+    return 0;
+}
+
+//sayýnýn bitlerinden 1 olaný sayar. 
+
+// C program to count set bits by pre-storing
+// count set bits in nibbles.
+#include <stdio.h>
+
+int num_to_bits[16] = { 0, 1, 1, 2, 1, 2, 2, 3,
+						1, 2, 2, 3, 2, 3, 3, 4 };
+
+/* Recursively get nibble of a given number 
+and map them in the array */
+unsigned int countSetBitsRec(unsigned int num)
+{
+	int nibble = 0;
+	if (0 == num)
+		return num_to_bits[0];
+
+	// Find last nibble
+	nibble = num & 0xf;
+
+	// Use pre-stored values to find count
+	// in last nibble plus recursively add
+	// remaining nibbles.
+	return num_to_bits[nibble] + countSetBitsRec(num >> 4);
+}
+
+// Driver code
+int main()
+{
+	int num = 31;
+	printf("%d\n", countSetBitsRec(num));
+}
+
+________________________________________________________________________________________
+________________________________________________________________________________________
+________________________________________________________________________________________
+
+//link list ortadaki node bulma. node ekleme ve print etme
+
+#include<stdio.h> 
+#include<stdlib.h> 
+
+/* Link list node */
+struct Node 
+{ 
+	int data; 
+	struct Node* next; 
+}; 
+
+/* Function to get the middle of the linked list*/
+void printMiddle(struct Node *head) 
+{ 
+	struct Node *slow_ptr = head; 
+	struct Node *fast_ptr = head; 
+
+	if (head!=NULL) 
+	{ 
+		while (fast_ptr != NULL && fast_ptr->next != NULL) 
+		{ 
+			fast_ptr = fast_ptr->next->next; 
+			slow_ptr = slow_ptr->next; 
+		} 
+		printf("The middle element is [%d]\n\n", slow_ptr->data); 
+	} 
+} 
+
+void push(struct Node** head_ref, int new_data) 
+{ 
+	/* allocate node */
+	struct Node* new_node = 
+		(struct Node*) malloc(sizeof(struct Node)); 
+
+	/* put in the data */
+	new_node->data = new_data; 
+
+	/* link the old list off the new node */
+	new_node->next = (*head_ref); 
+
+	/* move the head to point to the new node */
+	(*head_ref) = new_node; 
+} 
+
+// A utility function to print a given linked list 
+void printList(struct Node *ptr) 
+{ 
+	while (ptr != NULL) 
+	{ 
+		printf("%d->", ptr->data); 
+		ptr = ptr->next; 
+	} 
+	printf("NULL\n"); 
+} 
+
+/* Driver program to test above function*/
+int main() 
+{ 
+	/* Start with the empty list */
+	struct Node* head = NULL; 
+	int i; 
+
+	for (i=5; i>0; i--) 
+	{ 
+		push(&head, i); 
+		printList(head); 
+		printMiddle(head); 
+	} 
+
+	return 0; 
+} 
+________________________________________________________________________________________
+
+
+son zafer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
