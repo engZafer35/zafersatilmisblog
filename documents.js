@@ -1,4 +1,4 @@
-﻿const documentPosts = [
+const documentPosts = [
     {
         "id":  "doc-1-giri-ve-u-boot-kavram",
         "title":  "1-Giriş ve U-boot Kavramı",
@@ -924,3 +924,30 @@
                           }
     }
 ];
+
+// Normalize auto-generated boilerplate text.
+(() => {
+  const AUTO_EXCERPT_SNIPPET = "Bu içerik arşivden otomatik eklendi.";
+  const AUTO_PREVIEW_SNIPPET = "Bu yazı Word/PDF arşivindeki teknik dokümanlardan üretildi.";
+  const AUTO_CONTENT_SNIPPETS = [
+    "Bu içerik, mevcut teknik arşivinden otomatik olarak blog yapısına eklendi.",
+    "Aynı içeriğin birden fazla formatı varsa (PDF/DOCX) tek başlık altında birleştirildi.",
+    "Detay sayfasından uygun formatı seçip dokümanı açabilirsin."
+  ];
+
+  documentPosts.forEach((post) => {
+    const ex = (post.excerpt || "").trim();
+    const pr = (post.preview || "").trim();
+    if (ex.includes(AUTO_EXCERPT_SNIPPET)) post.excerpt = "";
+    if (pr.includes(AUTO_PREVIEW_SNIPPET)) post.preview = "";
+
+    const content = Array.isArray(post.content) ? post.content.map((s) => (s || "").trim()) : [];
+    const isAutoContent =
+      content.length === AUTO_CONTENT_SNIPPETS.length &&
+      content.every((line, i) => line.includes(AUTO_CONTENT_SNIPPETS[i]));
+
+    if (isAutoContent) {
+      post.content = post.title ? [post.title] : [];
+    }
+  });
+})();

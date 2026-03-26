@@ -1,13 +1,11 @@
 const postGrid = document.querySelector("#post-grid");
 const allPosts = [...(posts || []), ...(documentPosts || [])];
 const pageCategory = document.body.dataset.category || "all";
-const hiddenAutoTexts = new Set([
-  "Bu içerik arşivden otomatik eklendi. Dokümanın tamamına detay sayfasından ulaşabilirsin."
-]);
+const hiddenAutoSnippets = ["Bu içerik arşivden otomatik eklendi."];
 
 function cleanText(text) {
   const value = (text || "").trim();
-  return hiddenAutoTexts.has(value) ? "" : value;
+  return hiddenAutoSnippets.some((s) => value.includes(s)) ? "" : value;
 }
 
 function detectCategory(post) {
@@ -23,6 +21,12 @@ function detectCategory(post) {
 
 function createCard(post) {
   const href = `./post.html?id=${post.id}`;
+  const isDoc = (post.id || "").startsWith("doc-");
+  const excerptText = isDoc ? post.title : cleanText(post.excerpt);
+  const previewText = isDoc
+    ? (Array.isArray(post.content) && post.content[0] ? String(post.content[0]) : "")
+    : (post.preview || "");
+
   const article = document.createElement("article");
   article.className = "post-card";
   article.tabIndex = 0;
@@ -34,8 +38,8 @@ function createCard(post) {
     <img src="${post.image}" alt="${post.title}" class="post-image" loading="lazy" />
     <div class="post-card-body">
       <h2>${post.title}</h2>
-      <p class="excerpt">${cleanText(post.excerpt)}</p>
-      <p class="preview">${post.preview}</p>
+      ${excerptText ? `<p class="excerpt">${excerptText}</p>` : ""}
+      ${previewText ? `<p class="preview">${previewText}</p>` : ""}
       <a class="read-more" href="${href}">Okumaya devam et</a>
     </div>
   `;
@@ -46,7 +50,14 @@ function renderPosts() {
   if (!postGrid || !Array.isArray(allPosts)) return;
   const filteredPosts =
     pageCategory === "all"
-      ? allPosts
+      ? [...allPosts].sort((a, b) => {
+          const ac = detectCategory(a);
+          const bc = detectCategory(b);
+          // Home page: Projects posts first
+          if (ac === "projects" && bc !== "projects") return -1;
+          if (bc === "projects" && ac !== "projects") return 1;
+          return 0;
+        })
       : allPosts.filter((post) => detectCategory(post) === pageCategory);
   filteredPosts.forEach((post) => postGrid.appendChild(createCard(post)));
 }

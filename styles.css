@@ -465,6 +465,24 @@ h2 {
   resize: vertical;
 }
 
+.contact-form input {
+  width: 100%;
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font-family: inherit;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
 .contact-page .post-detail {
   min-height: 620px;
   padding-bottom: 2rem;
@@ -477,7 +495,6 @@ h2 {
 }
 
 .btn-primary {
-  margin-top: 0.9rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -492,4 +509,22 @@ h2 {
 
 .btn-primary:hover {
   background: rgba(88, 166, 255, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #384150;
+  background: transparent;
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }

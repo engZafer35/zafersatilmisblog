@@ -1,8 +1,6 @@
 const detailRoot = document.querySelector("#post-detail");
 const allPosts = [...(posts || []), ...(documentPosts || [])];
-const hiddenAutoTexts = new Set([
-  "Bu içerik arşivden otomatik eklendi. Dokümanın tamamına detay sayfasından ulaşabilirsin."
-]);
+const hiddenAutoSnippets = ["Bu içerik arşivden otomatik eklendi."];
 
 function getPostFromQuery() {
   const params = new URLSearchParams(window.location.search);
@@ -108,12 +106,11 @@ function renderDetail() {
 
   const hiddenAutoParagraphs = new Set([
     "Bu içerik, mevcut teknik arşivinden otomatik olarak blog yapısına eklendi.",
-    "Aynı içeriğin birden fazla formatı varsa (PDF/DOCX) tek başlık altında birleştirildi.",
-    "Detay sayfasından uygun formatı seçip dokümanı açabilirsin."
   ]);
-  const cleanedExcerpt = hiddenAutoTexts.has((post.excerpt || "").trim())
-    ? ""
-    : post.excerpt;
+  const isDoc = (post.id || "").startsWith("doc-");
+  const excerptValue = (post.excerpt || "").trim();
+  const cleanedExcerpt =
+    isDoc || hiddenAutoSnippets.some((s) => excerptValue.includes(s)) ? "" : post.excerpt;
 
   const paragraphs = (post.content || [])
     .filter((paragraph) => !hiddenAutoParagraphs.has((paragraph || "").trim()))
@@ -124,7 +121,7 @@ function renderDetail() {
   detailRoot.innerHTML = `
     <img src="${post.image}" alt="${post.title}" class="detail-image" />
     <h1>${post.title}</h1>
-    <p class="lead">${cleanedExcerpt}</p>
+    ${cleanedExcerpt ? `<p class="lead">${cleanedExcerpt}</p>` : ""}
     ${links.length ? `<section id="doc-inline" class="doc-inline" aria-label="Doküman içeriği"></section>` : ""}
     ${paragraphs}
   `;
